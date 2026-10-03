@@ -6,17 +6,39 @@ return {
     build = ":TSUpdate",
     config = function()
       local parsers = {
-        "bash", "c", "css", "diff", "dockerfile", "elixir", "gitcommit",
-        "git_rebase", "graphql", "html", "javascript", "json", "lua", "luadoc",
-        "markdown", "markdown_inline", "python", "query", "regex", "toml",
-        "tsx", "typescript", "vim", "vimdoc", "yaml",
+        "bash",
+        "c",
+        "comment",
+        "css",
+        "diff",
+        "dockerfile",
+        "elixir",
+        "gitcommit",
+        "git_rebase",
+        "graphql",
+        "html",
+        "javascript",
+        "json",
+        "lua",
+        "luadoc",
+        "markdown",
+        "markdown_inline",
+        "python",
+        "query",
+        "regex",
+        "toml",
+        "tsx",
+        "typescript",
+        "vim",
+        "vimdoc",
+        "yaml",
       }
 
       -- Only install what's missing, so startup isn't a reinstall every time
       local installed = require("nvim-treesitter.config").get_installed()
       local missing = vim.iter(parsers)
-        :filter(function(p) return not vim.tbl_contains(installed, p) end)
-        :totable()
+          :filter(function(p) return not vim.tbl_contains(installed, p) end)
+          :totable()
       if #missing > 0 then
         require("nvim-treesitter").install(missing)
       end
